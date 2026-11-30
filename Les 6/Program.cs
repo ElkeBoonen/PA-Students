@@ -30,6 +30,7 @@ namespace Les6
             Console.WriteLine(maze.BFS(12));
             Console.WriteLine(maze.DFS(12));
             Console.WriteLine(maze.DFSRecursief(12, new List<int>()));
+            Console.WriteLine("DIJKSTRA " + maze.Dijkstra(12));
 
 
         }

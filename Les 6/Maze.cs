@@ -74,6 +74,70 @@ namespace Les6
             return path;
         }
 
+        
+        public string Dijkstra(int start)
+        {
+            List<int> visited = new List<int>(); //reeds bezocht!!
+            int[] cost = new int[size * size];
+            for (int i = 0; i < cost.Length; i++) cost[i] = Int32.MaxValue;
+            int[] parent = new int[size * size];
+            for (int i = 0; i < cost.Length; i++) parent[i] = -1;
+
+
+
+            cost[start] = 0;
+            int current = start;
+
+            while (!visited.Contains(0))
+            {
+                visited.Add(current);
+
+                Console.WriteLine("dijkstra current " + current);
+                foreach (int neighbour in CheckNeighbours(current))
+                {
+                    int temp_cost = cost[current] + Math.Abs(neighbour-current);
+                    Console.WriteLine(temp_cost + " voor " + neighbour);
+                    if (temp_cost < cost[neighbour])
+                    {
+                        cost[neighbour] = temp_cost;
+                        parent[neighbour] = current;
+                    }
+                }
+
+                current = CheapestNeighbour(cost, visited);     
+            }
+
+            Console.WriteLine(String.Join(" ", cost));
+            Console.WriteLine(String.Join(" ", parent));
+
+
+            string path = start.ToString();
+            int next = 0;
+            while (next != start)
+            {
+                next = parent[next];
+                path += " " + next;
+            }
+
+
+            return path;
+        }
+
+        private int CheapestNeighbour(int[] cost, List<int> visited)
+        {
+            int node = -1;
+            int min_cost = Int32.MaxValue;
+            for (int i =0; i < cost.Length; i++)
+            {
+                if (min_cost > cost[i] && !visited.Contains(i))
+                {
+                    min_cost = cost[i];
+                    node = i;
+                }
+            }
+            return node;
+        }
+
 
         public string DFS(int start)
         {
