@@ -1,3 +1,5 @@
+#pragma warning disable 0219
+
 // C# CHEATSHEET - samen te gebruiken met Program.cs in namespace PA
 using System;
 using System.Collections.Generic;
@@ -5,6 +7,7 @@ using System.Linq;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+
 
 namespace PA
 {
